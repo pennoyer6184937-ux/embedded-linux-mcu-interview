@@ -1,0 +1,61 @@
+{
+  "event_id": 1,
+  "session_id": 1,
+  "reason": "TILT_RISING_EDGE",
+  "trigger": {
+    "seq": 30786,
+    "mcu_tick_ms": 154345,
+    "host_mono_ns": 156993159844,
+    "pitch_deg": -50.92,
+    "roll_deg": -15.41,
+    "alert_flags": 2
+  },
+  "window_config": {
+    "pre_ms": 3600,
+    "post_ms": 1000
+  },
+  "imu": {
+    "csv_file": "imu_window.csv",
+    "row_count": 918,
+    "first_rel_ms": -3595,
+    "last_rel_ms": 997,
+    "db_flush_ms": 6.23
+  },
+  "video": {
+    "frames_dir": "frames",
+    "index_csv": "frames/frames_index.csv",
+    "pre_frames": 18,
+    "post_frames": 5,
+    "exported_jpegs": 23,
+    "failed_jpegs": 0,
+    "total_jpeg_bytes": 1163098,
+    "first_rel_ms": -3448,
+    "last_rel_ms": 936,
+    "jpeg_encode_ms": 646.49,
+    "frames": [
+      {"index": 0, "seq": 450, "rel_ms": -3448, "file": "frames/frame_00_t-3448ms.jpg", "bytes": 59223},
+      {"index": 1, "seq": 456, "rel_ms": -3248, "file": "frames/frame_01_t-3248ms.jpg", "bytes": 56439},
+      {"index": 2, "seq": 462, "rel_ms": -3046, "file": "frames/frame_02_t-3046ms.jpg", "bytes": 60806},
+      {"index": 3, "seq": 468, "rel_ms": -2846, "file": "frames/frame_03_t-2846ms.jpg", "bytes": 59863},
+      {"index": 4, "seq": 473, "rel_ms": -2677, "file": "frames/frame_04_t-2677ms.jpg", "bytes": 60573},
+      {"index": 5, "seq": 479, "rel_ms": -2477, "file": "frames/frame_05_t-2477ms.jpg", "bytes": 59035},
+      {"index": 6, "seq": 485, "rel_ms": -2276, "file": "frames/frame_06_t-2276ms.jpg", "bytes": 60618},
+      {"index": 7, "seq": 491, "rel_ms": -2076, "file": "frames/frame_07_t-2076ms.jpg", "bytes": 58467},
+      {"index": 8, "seq": 497, "rel_ms": -1874, "file": "frames/frame_08_t-1874ms.jpg", "bytes": 61300},
+      {"index": 9, "seq": 503, "rel_ms": -1674, "file": "frames/frame_09_t-1674ms.jpg", "bytes": 60114},
+      {"index": 10, "seq": 509, "rel_ms": -1472, "file": "frames/frame_10_t-1472ms.jpg", "bytes": 59490},
+      {"index": 11, "seq": 515, "rel_ms": -1272, "file": "frames/frame_11_t-1272ms.jpg", "bytes": 56592},
+      {"index": 12, "seq": 521, "rel_ms": -1071, "file": "frames/frame_12_t-1071ms.jpg", "bytes": 41321},
+      {"index": 13, "seq": 527, "rel_ms": -870, "file": "frames/frame_13_t-0870ms.jpg", "bytes": 48005},
+      {"index": 14, "seq": 533, "rel_ms": -670, "file": "frames/frame_14_t-0670ms.jpg", "bytes": 46894},
+      {"index": 15, "seq": 539, "rel_ms": -469, "file": "frames/frame_15_t-0469ms.jpg", "bytes": 39844},
+      {"index": 16, "seq": 545, "rel_ms": -268, "file": "frames/frame_16_t-0268ms.jpg", "bytes": 44827},
+      {"index": 17, "seq": 551, "rel_ms": -68, "file": "frames/frame_17_t-0068ms.jpg", "bytes": 38601},
+      {"index": 18, "seq": 557, "rel_ms": 134, "file": "frames/frame_18_t+0134ms.jpg", "bytes": 33690},
+      {"index": 19, "seq": 563, "rel_ms": 334, "file": "frames/frame_19_t+0334ms.jpg", "bytes": 37967},
+      {"index": 20, "seq": 569, "rel_ms": 535, "file": "frames/frame_20_t+0535ms.jpg", "bytes": 48641},
+      {"index": 21, "seq": 575, "rel_ms": 735, "file": "frames/frame_21_t+0735ms.jpg", "bytes": 36405},
+      {"index": 22, "seq": 581, "rel_ms": 936, "file": "frames/frame_22_t+0936ms.jpg", "bytes": 34383}
+    ]
+  }
+}

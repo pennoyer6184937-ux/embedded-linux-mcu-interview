@@ -1,0 +1,41 @@
+=== S09 Dual-Board Multimodal Fusion Verification Report (2026-12-22) ===
+Target System   : NUCLEO-F411RE + MPU6050 (/dev/ttyACM0 @ 115200 8N1, 200Hz)
+                + OV8858 MIPI-CSI (/dev/video0, 640x480 NV12 -> 5fps x 18 slots)
+                + LubanCat 2 V3 RK3568 (Linux 4.19.232 aarch64, g++ 8.3.0)
+
+1. Build & Real-Hardware Bring-Up Debugging
+   - Build (make -j2 ASAN=1 & make -j2): 0 warnings on both targets.
+   - Real Hardware Catch #1 (Power droop under 4-core compile + USB load):
+     `make -j4` while powering STM32 over USB caused a brief brownout reboot; resolved by
+     switching to `make -j2` to cap peak SoC current draw.
+   - Real Hardware Catch #2 (MIPI CSI-2 FPC ribbon contact):
+     First live run captured 919 IMU rows cleanly (flush=13.97ms), while video=0 frames.
+     `dmesg` immediately revealed `rkisp-vir0: MIPI error: packet: 0x00010001` from a slightly
+     shifted FPC ribbon cable. Power-off reseat restored OV8858 to 29.90 fps immediately.
+
+2. Live 4-Thread Multimodal Capture (Under ASan + UBSan + LSan)
+   Command:
+     ASAN_OPTIONS=detect_leaks=1 ./build/edge_recorder_asan --run-fusion \
+       --db data/s09_live.db --export-dir data/s09_events --max-events 1
+
+   Observed Real-Hardware Results:
+     trigger_event   : Event #1, session #1, seq=30786, mcu_tick_ms=154345
+                       pitch=-50.92 deg, roll=-15.41 deg, alert_flags=0 -> 2 (exact rising edge!)
+     db_flush_ms     : 6.23 ms (DbWriter::flush_and_wait() forced tail commit before SELECT)
+     imu_window      : 918 rows spanning rel_ms = -3595 ms .. +997 ms (200Hz exact 5ms spacing)
+     video_window    : 23 JPEGs (pre=18 + post=5, 1,163,098 B total) spanning -3448 ms .. +936 ms
+     jpeg_encode_ms  : 646.49 ms (ASan build, completely off-lock in EventExporter thread)
+     cam_stats       : 608 raw frames, 102 pool pushes, max_cb_us = 972 us (< 1 ms)
+     serial_stats    : 4,070 accepted frames, crc_err=0, seq_gaps=0, queue_drop=0
+     db_conservation : accepted(4070) == drop(0) + committed(4070) + failed(0), db_rows=4070 (YES!)
+     ASan/UBSan/LSan : 0 errors, 0 leaks, clean reverse-order graceful shutdown (RC=0)
+
+3. Archived Multimodal Event Bundle (<EVIDENCE_DIR>\20261222_s09_multimodal_fusion\event_0001\)
+   - manifest.json      (3,183 B: full cross-modal time alignment metadata)
+   - imu_window.csv     (70,494 B: 918 rows of 200Hz IMU telemetry across -3595..+997 ms)
+   - frames/            (23 real OV8858 JPEGs of NUCLEO-F411RE MB1136 + DuPont motion + frames_index.csv)
+
+4. Source Files Added/Updated
+   - include/event_exporter.hpp & src/event_exporter.cpp : Async EventExporter + 4-thread run_s09_fusion_daemon()
+   - include/storage_sqlite.hpp & src/storage_sqlite.cpp : create_pending_event(), update_event_status(), query_samples_window()
+   - src/main.cpp, Makefile, CMakeLists.txt              : Added --run-fusion / --export-dir / --max-events

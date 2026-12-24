@@ -1,0 +1,52 @@
+=== S08 Real-Board Verification Report (2026-12-21) ===
+Target Hardware : LubanCat 2 V3 (RK3568, Debian 10 aarch64, Linux 4.19.232, g++ 8.3.0)
+Camera Sensor   : OV8858 MIPI-CSI (/dev/video0, 640x480 NV12 MPLANE, rkaiq_3A_server running)
+Project Dir     : ~/rk3568-edge-recorder (synced from <WORKSPACE>/rk3568-edge-recorder)
+
+1. Build Verification (Zero Warnings)
+   - ASan + UBSan build : make clean && make -j4 ASAN=1  -> PASS (0 warnings)
+   - Release (-O2) build: make -j4                       -> PASS (0 warnings)
+
+2. Unit Tests (Under ASan + UBSan + LSan: --test-s08-unit)
+   - [Test 1] Stride padding strip (672 -> 640, 0xEE/0xDD poison bytes) : PASS
+   - [Test 2] 18-slot ring wrap (30 pushes -> 18 valid, 12 overwritten, mem=8,294,400 B, seq=13..30) : PASS
+   - [Test 3] Freeze-at-T0 avoids overwrite (pre=18 + post=5 = 23 frames vs late snapshot losing 5 -> 18) : PASS
+   - Result: 3 / 3 PASSED, 0 ASan/UBSan/LSan errors, 0 leaks.
+
+3. Live OV8858 5fps x 18-Slot Pre-Event + Post-Event + Lock-Free JPEG Burst Export
+   3a) ASan + UBSan + LSan Run (--test-s08-cam /dev/video0 --out-dir data/s08_event_asan):
+       - pool_prealloc_bytes  : 8,294,400 B (7.91 MiB, 18 slots x 460,800 B, zero runtime malloc)
+       - total_raw_cam_frames : 182 (avg 29.25 fps over 6.22s, poll timeouts=0)
+       - max_dqbuf_cb_us      : 854 us (< 0.9 ms inside capture thread)
+       - pool_pushed_total    : 31 (overwritten=13)
+       - event_window_frames  : pre=18 + post=5 -> merged=23 frames (span=4,416 ms, t-3558ms..t+858ms)
+       - jpeg_export          : 23 OK / 0 FAIL, total=235,324 B, encode=619.24 ms (avg 26.92 ms/frame under ASan)
+       - cam_frames_in_export : +18 raw frames captured concurrently during JPEG encode (0 stall)
+       - ASan/UBSan/LSan      : 0 errors, 0 leaks -> PASS
+
+   3b) Release (-O2) Benchmark (--test-s08-cam /dev/video0 --out-dir data/s08_event_o2):
+       - pool_prealloc_bytes  : 8,294,400 B (7.91 MiB)
+       - total_raw_cam_frames : 170 (avg 29.27 fps over 5.81s, poll timeouts=0)
+       - max_dqbuf_cb_us      : 850 us (0.85 ms)
+       - pool_pushed_total    : 29 (overwritten=11)
+       - event_window_frames  : pre=18 + post=5 -> merged=23 frames (span=4,418 ms, t-3557ms..t+860ms)
+       - snapshot_lock_us     : pre=15,417 us (15.4 ms), post=7,324 us (7.3 ms), sort outside mutex
+       - jpeg_export          : 23 OK / 0 FAIL, total=234,735 B
+       - jpeg_encode_time     : total=212.72 ms, avg=9.25 ms/frame (libjpeg-turbo Q85 on Cortex-A55)
+       - cam_frames_in_export : +7 raw frames captured concurrently during 212.7 ms JPEG encode (0 drop)
+       - Frame cadence (frames_index.csv): exact +6 raw seq step (25, 31, 37, ..., 127 | 133, ..., 157),
+         ~200ms spacing across T0 boundary (-143ms -> +58ms), zero gap & zero duplicate!
+       - Verdict              : PASS
+
+4. Archived Artifacts (<EVIDENCE_DIR>\20261221_s08_pre_event_pool\)
+   - frames_index.csv (23 exported frames metadata)
+   - frame_00_t-3557ms.jpg (10,183 B, earliest pre-event frame)
+   - frame_17_t-0143ms.jpg (10,203 B, trigger-moment frame)
+   - frame_22_t+0860ms.jpg (10,137 B, latest post-event frame)
+   - s08_board_report.txt (this report)
+
+5. Source Files Added/Updated
+   - include/v4l2_ring_buffer.hpp & src/v4l2_ring_buffer.cpp : Out-of-lock std::sort, overwrite stats, fast-path copy
+   - include/camera_service.hpp & src/camera_service.cpp     : Reusable CameraCaptureService (30fps->5fps decimation,
+     freeze-at-T0 pre-window + post-window, lock-free JPEG burst export + frames_index.csv)
+   - src/main.cpp, Makefile, CMakeLists.txt                  : Added --test-s08-unit & --test-s08-cam

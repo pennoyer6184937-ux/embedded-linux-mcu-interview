@@ -1,0 +1,8 @@
+=== S02 Real-Board Verification (RX DMA HT/TC+IDLE + I2C 9-SCL + Atomic Heartbeat IWDG) ===
+[Step 1] Baseline 1s: bin_ok=211, crc_err=0, RES=@1,R,OK,RES,04000000,0,384,389,225,9152,9152,1,1,s=569,rf=0,rec=0,ovf=0,id=1,ht=0,wd=28*51
+[Step 2] RX DMA 84B burst (7x RES): replies=7, bin_ok=248, crc_err=0
+         Last RES after burst: @1,R,OK,RES,04000000,0,384,262,225,9152,9152,1,1,s=795,rf=0,rec=0,ovf=0,id=2,ht=3,wd=40*5A
+[Step 3] On-demand I2C 9-SCL RECOVER: replies=['@1,R,OK,RECOVER*11', '@1,R,OK,RES,04000000,0,384,262,225,9152,9152,1,1,s=1096,rf=0,rec=1,ovf=0,id=4,ht=3,wd=55*6C'], post_bin_ok=314, crc_err=0
+[Step 4a] Injected single-task AcqTask hang: ack=['@1,R,OK,FAULT_WDT*19']
+          Waiting 5.0s for hardware IWDG timeout (~2s) + reboot + 1s gyro cal ...
+[Step 4b] Post-IWDG-reset recovery: bin_ok=317, crc_err=1, RES=@1,R,OK,RES,24000000,1,384,389,225,9152,9152,1,1,s=480,rf=0,rec=0,ovf=0,id=1,ht=0,wd=24*58

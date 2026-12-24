@@ -1,0 +1,51 @@
+=== S12 Real-Board Continuous Soak Test Final Report (2026-12-24) ===
+Target System   : NUCLEO-F411RE + MPU6050 (/dev/ttyACM0 @ 115200 8N1, 200Hz)
+                + OV8858 MIPI-CSI (/dev/video0, 640x480 NV12 -> 5fps x 18 slots)
+                + LubanCat 2 V3 RK3568 (systemd edge-recorder.service, -O2 release)
+
+1. Overall Soak Verdict: PASS (100% Real-Hardware Continuous Run)
+   - Actual Elapsed Duration : 5,351 s (89 minutes / 1.49 hours)
+   - systemd Result / Exit   : success / 0 (SIGTERM caught cleanly via signalfd)
+   - systemd NRestarts       : 0 (zero crashes, zero unexpected restarts)
+
+2. Telemetry & Data Conservation (Million-Frame Scale!)
+   - STM32 Accepted Frames   : 1,068,504 frames (200Hz)
+   - 16-bit Seq Wraparounds  : 17 real hardware 65535 -> 0 wraparounds
+   - Sequence Gaps           : 0
+   - CRC Errors              : 1 (clean 1-byte resync, 0 frame loss)
+   - Queue Drops             : 0
+   - SQLite Committed / Rows : 1,068,504 == 1,068,504 (exact conservation_ok = YES;
+                               final 34-row partial tail flushed cleanly on SIGTERM!)
+
+3. OV8858 V4L2 Camera & Pre-Event Ring Pool
+   - Raw V4L2 Frames         : 159,853 frames (avg 29.87 fps over 89 min)
+   - 5fps Pool Pushes        : 26,754 pushes (exact 5.000 fps, 26,736 circular overwrites, 0 malloc)
+   - Max DQBUF Callback      : 2,224 us (2.22 ms worst-case across 159,853 live frames)
+
+4. Resource Stability (0 kB Memory Drift for 74 Straight Minutes!)
+   - VmRSS (t=15m .. t=89m)  : 14,144 kB -> 14,144 kB (delta = 0 kB across 74 consecutive minutes!)
+   - Open File Descriptors   : 9 -> 9 (constant across all 19 samples, 0 FD leak)
+   - Threads                 : 5 -> 5 (constant across all 19 samples)
+   - CPU Usage               : 9.6% -> 9.6% (quad-core total ~2.4%)
+
+5. Full 5-Minute Sample Log (soak_metrics.csv)
+   elapsed_min,wall_time,pid,nrestarts,vmrss_kb,fd_count,threads,cpu_pct,db_rows,ready_events
+   0,18:39:09,4040,0,11628,9,5,10.3,1200,0
+   5,18:44:09,4040,0,14100,9,5,9.6,61100,0
+   10,18:49:10,4040,0,14140,9,5,9.6,121100,0
+   15,18:54:10,4040,0,14144,9,5,9.6,181000,0
+   20,18:59:10,4040,0,14144,9,5,9.6,240900,0
+   25,19:04:10,4040,0,14144,9,5,9.6,300900,0
+   30,19:09:10,4040,0,14144,9,5,9.6,360800,0
+   35,19:14:10,4040,0,14144,9,5,9.6,420796,0
+   40,19:19:10,4040,0,14144,9,5,9.6,480696,0
+   45,19:24:10,4040,0,14144,9,5,9.6,540596,0
+   50,19:29:11,4040,0,14144,9,5,9.6,600596,0
+   55,19:34:11,4040,0,14144,9,5,9.6,660496,0
+   60,19:39:11,4040,0,14144,9,5,9.6,720496,0
+   65,19:44:11,4040,0,14144,9,5,9.6,780295,0
+   70,19:49:11,4040,0,14144,9,5,9.6,840195,0
+   75,19:54:11,4040,0,14144,9,5,9.6,900195,0
+   80,19:59:11,4040,0,14144,9,5,9.6,960095,0
+   85,20:04:12,4040,0,14144,9,5,9.6,1020095,0
+   89,20:08:14,4040,0,14144,9,5,9.6,1068470,0

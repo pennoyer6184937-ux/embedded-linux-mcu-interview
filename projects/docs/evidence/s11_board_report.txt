@@ -1,0 +1,38 @@
+=== S11 Real-Board Verification Report: Offline Replay & systemd Daemon (2026-12-24) ===
+Target Hardware : LubanCat 2 V3 (RK3568, Debian 10 aarch64, Linux 4.19.232, systemd 241)
+
+1. Offline Interactive Multimodal Event Replay Viewer (S11-A)
+   - Reusable generator : <WORKSPACE>/rk3568-edge-recorder\tools\build_replay_html.py
+     (synced to ~/rk3568-edge-recorder/tools/build_replay_html.py)
+   - Generated artifact : <EVIDENCE_DIR>\20261224_s11_systemd_replay\event_0001_replay.html
+     (1,664,675 bytes, 100% self-contained single-file offline HTML embedding 23 base64 JPEGs + 918 IMU rows)
+   - Features           : Synchronized 5fps video + 200Hz Canvas Pitch/Roll chart, +/-45 deg threshold lines,
+                          shaded tilt-alarm region, interactive click/drag waveform scrubbing, T0 jump & filmstrip.
+
+2. Production systemd Daemon Deployment & Live Crash-Restart Test (S11-B)
+   - Unit file          : /etc/systemd/system/edge-recorder.service (deploy/edge-recorder.service)
+   - Real Offline Catch :
+       Initial unit had `After=multi-user.target` and `StartLimitIntervalSec` in `[Service]`.
+       On offline LubanCat (no NTP), `systemd-time-wait-sync.service` blocked `multi-user.target`,
+       leaving `edge-recorder.service` queued in `start waiting` (`systemctl list-jobs` diagnosed!).
+       Fixed by moving `StartLimit*` to `[Unit]` and setting `After=local-fs.target systemd-udevd.service`.
+       Also updated `run_s09_fusion_daemon()` to return 0 on clean SIGTERM in continuous daemon mode (max_events=0).
+
+   - Live Verification Results:
+     [1] systemctl enable + start : PID1=3498, Active=active (running) instantly
+     [2] sudo kill -9 3498        : systemd logged status=9/KILL -> auto-restarted in 2.0s!
+                                    PID2=3540, Active=active (running), NRestarts=1
+                                    SQLite auto-allocated session #2 (zero collision with crashed session #1)
+     [3] sudo systemctl stop      : signalfd caught SIGTERM (signal 15), reverse-order drained DbWriter,
+                                    conservation_ok=YES (596==596, total DB rows=1594, crc_err=0, max_cb_us=533us)
+                                    systemd Result=success, ExecMainStatus=0!
+
+3. Key journalctl -u edge-recorder.service Excerpt
+   18:34:59 edge_recorder[3498]: connected /dev/ttyACM0 -> session #1
+   18:35:04 systemd[1]: edge-recorder.service: Main process exited, code=killed, status=9/KILL
+   18:35:06 edge_recorder[3540]: === S09 Dual-Board Multimodal Edge Recorder (PID=3540) ===
+   18:35:06 edge_recorder[3540]: connected /dev/ttyACM0 -> session #2 (parser/seq/tilt reset)
+   18:35:09 edge_recorder[3540]: [s09] received signal 15 -> graceful shutdown...
+   18:35:09 edge_recorder[3540]: imu_drop=0 | db_committed=596 | db_failed=0 | db_rows=1594
+   18:35:09 edge_recorder[3540]: cam_raw_frames=85 | pool_pushed=15 | max_cb_us=533 us
+   18:35:09 edge_recorder[3540]: conservation_ok : YES

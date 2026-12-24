@@ -1,0 +1,33 @@
+=== S06 Real-eMMC SQLite Benchmark, Ordered Flush & signalfd Graceful Shutdown Report ===
+Date: 2026-12-19
+Board: LubanCat 2 V3 (RK3568, Linux 4.19.232 aarch64, IP 192.168.x.x) + NUCLEO-F411RE (/dev/ttyACM0)
+
+1) Real eMMC SQLite Benchmark (./build/edge_recorder --bench-sqlite, -O2, ./data on eMMC):
+  Mode                                   |   Rows | Total(ms) | Throughput | Amort(ms/row)
+  ---------------------------------------+--------+-----------+------------+-------------
+  DELETE + FULL   | single (1/tx)        |    200 |   1327.72 |      151/s |      6.6386
+  WAL    + NORMAL | single (1/tx)        |   1000 |    277.90 |     3598/s |      0.2779
+  WAL    + NORMAL | batch (100/tx)       |   1000 |     24.06 |    41569/s |      0.0241
+  WAL    + NORMAL | batch (100/tx) 10k   |  10000 |    177.11 |    56461/s |      0.0177
+
+  - Speedup vs DELETE+FULL single (1/tx) : 276.0x throughput (baseline 151/s could NOT sustain 200Hz!)
+  - Speedup vs WAL+NORMAL single (1/tx)  : 11.6x throughput (10k sustained: 56,461 rows/s)
+
+2) Ordered Flush Confirmation Tests (ASAN_OPTIONS=detect_leaks=1 ./build/edge_recorder_asan --test-flush):
+  - [PASS] Case 1 (partial batch 37 < 100, flush_interval=5000ms): flush_ms=2.79 ms, committed=37, sql=37
+  - [PASS] Case 2 (multi-batch 100+45): flush_ms=8.26 ms, committed=182, sql=182
+  - [PASS] Case 3 (concurrent stream + mid flush): mid=350(sql=650), final=682(sql=682)
+  - ASan/UBSan/LSan: 0 leaks, 0 errors
+
+3) Live Dual-Board signalfd SIGTERM Graceful Shutdown (ASAN_OPTIONS=detect_leaks=1 ./build/edge_recorder_asan --serial-daemon /dev/ttyACM0):
+  - Received real kill -TERM (signal 15) at t=7.3s via signalfd
+  - Strict reverse shutdown drained final 42-row partial batch (<100) cleanly:
+      accepted_frames = 1442 (seq 40103..41544 exact contiguous)
+      crc_errors      = 0
+      seq_gaps        = 0
+      queue_drop      = 0
+      db_committed    = 1442 (SELECT COUNT(*) = 1442)
+      db_failed       = 0
+      conservation_ok = YES
+      exit_code       = 0
+  - ASan/UBSan/LSan: 0 leaks, 0 errors

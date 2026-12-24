@@ -1,0 +1,34 @@
+=== S10 Real-Board Crash Consistency & Atomic Publish Report (2026-12-24) ===
+Target Hardware : LubanCat 2 V3 (RK3568, Debian 10 aarch64, Linux 4.19.232, g++ 8.3.0)
+Storage Medium  : On-board eMMC (ext4, ~/rk3568-edge-recorder/data/s10_crash_test)
+
+1. Build Verification (Zero Warnings)
+   - ASan + UBSan build : make clean && make -j2 ASAN=1  -> PASS (0 warnings)
+   - Release (-O2) build: make -j2                       -> PASS (0 warnings)
+
+2. Real eMMC 3-Crash-Point + Double-Restart Idempotency Tests (Under ASan + UBSan + LSan)
+   Command:
+     ASAN_OPTIONS=detect_leaks=1 ./build/edge_recorder_asan --test-s10-crash
+
+   Results:
+     [Crash 1] Mid-write .tmp crash (before rename) -> clean & ABORTED : PASS
+     [Crash 2] Post-rename crash (before DB READY)  -> promote READY   : PASS
+     [Crash 3] Post-READY + orphan .tmp debris      -> sweep & intact  : PASS
+     Summary: 3 / 3 PASSED (All double-restart idempotent!), 0 ASan/UBSan/LSan errors, 0 leaks.
+
+3. Verified Real eMMC Final State
+   Directory listing (data/s10_crash_test/events):
+     event_0002
+     event_0003
+     (Zero *.tmp remnants, zero partial event_0001 directory!)
+
+   SQLite events table:
+     1 | TILT_CRASH1 | ABORTED_INCOMPLETE |
+     2 | TILT_CRASH2 | READY              | ./data/s10_crash_test/events/event_0002
+     3 | TILT_READY3 | READY              | ./data/s10_crash_test/events/event_0003
+
+4. Production Integration
+   - EventExporter::process_one() upgraded to true Two-Phase Atomic Publish:
+     SQLite PENDING -> write all frames/CSV/manifest to event_XXXX.tmp -> fsync_tree(.tmp)
+     -> POSIX atomic rename(.tmp -> event_XXXX) -> fsync_dir(parent) -> SQLite READY.
+   - run_s09_fusion_daemon() invokes recover_pending_events() automatically on every startup.

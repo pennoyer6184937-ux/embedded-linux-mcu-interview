@@ -1,0 +1,133 @@
+{
+  "kernel_version": "V10.3.1",
+  "distribution": "Installed STM32CubeF4 1.28.3",
+  "upstream_directory": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source",
+  "note": "Minimal copied subset, no CMSIS wrapper, no software installation. Original MIT license headers retained.",
+  "files": [
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\tasks.c",
+      "local": "tasks.c",
+      "sha256": "8cb1eabe18f130b2b8980e880847f773fb12a4071c763d26c51624223b32a3a4"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\queue.c",
+      "local": "queue.c",
+      "sha256": "06a153c1ce111213af32dfc8797bd2e5c7819e264dfa338b4049f058dc1edb11"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\list.c",
+      "local": "list.c",
+      "sha256": "e735517f308fad5dd77d03b6858c16bdbc937bb9d0754735849fc7799ebe2b59"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\atomic.h",
+      "local": "include\\atomic.h",
+      "sha256": "b74ab6f4aae9a397565adb5f14c9d8e33b9f782a2e35f77535af751413ac68de"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\croutine.h",
+      "local": "include\\croutine.h",
+      "sha256": "8df4c5eec7eb30262f09b7c47fc2eb0534a27721293b0d260a3398846494f9ac"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\deprecated_definitions.h",
+      "local": "include\\deprecated_definitions.h",
+      "sha256": "382f8a7a0e00240fb69911dff8d8515248beb9dadfe77c22c4e5544f49cc76eb"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\event_groups.h",
+      "local": "include\\event_groups.h",
+      "sha256": "3b9cbd64db721c4317544700fff4e42ac68d989f71b7d610b31087bb19175839"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\FreeRTOS.h",
+      "local": "include\\FreeRTOS.h",
+      "sha256": "b7a81501c3f4ff9537df5c9a5e0231f37638cdc8324965ae10064128fded840f"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\FreeRTOSConfig_template.h",
+      "local": "include\\FreeRTOSConfig_template.h",
+      "sha256": "363d1bbee6bffa74741939c93c9167ce3b499298da750f2ffb49691060bfa21b"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\list.h",
+      "local": "include\\list.h",
+      "sha256": "f9b239f168976f7b167e054fa72616826f55ae4d74d76b87c9e70b2df079363f"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\message_buffer.h",
+      "local": "include\\message_buffer.h",
+      "sha256": "504a77558f13b66fd1eec5adf4d81e274f0b54c12880424833c24f577be0800a"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\mpu_prototypes.h",
+      "local": "include\\mpu_prototypes.h",
+      "sha256": "3fafd21399ef619a55b2f8112750d750685c8ae1cb458363d21ee37a105ac6e7"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\mpu_wrappers.h",
+      "local": "include\\mpu_wrappers.h",
+      "sha256": "c1fc47acdb79efb0fb8a0fb8a169ae4423fdc3a6d820b2f81d49e8e077c1ed48"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\portable.h",
+      "local": "include\\portable.h",
+      "sha256": "39795c8dded505f24f53646ecd8192251851c74f366d2a5b0aae3fbfa68c191b"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\projdefs.h",
+      "local": "include\\projdefs.h",
+      "sha256": "399814721d9735e91d74ca07be3974edb20639acb46a6792230ff9f61f67b353"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\queue.h",
+      "local": "include\\queue.h",
+      "sha256": "39d58a203f1b67fdb1099293914a2af9722d223586cfc5ff06e230e047919dea"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\semphr.h",
+      "local": "include\\semphr.h",
+      "sha256": "b9b2ff28a0c80fa21443690bb28de64c8b9451cccd57e484de0bcf02fc367575"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\StackMacros.h",
+      "local": "include\\StackMacros.h",
+      "sha256": "c27d1653d2f7f34292387cab8a8b074426cc1ef73aeaa27663d56ba634f7f8ab"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\stack_macros.h",
+      "local": "include\\stack_macros.h",
+      "sha256": "7d1d30b6c9ae34bebb26b14402f78a59a35ae826f460a1ad28534c9590b32151"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\stream_buffer.h",
+      "local": "include\\stream_buffer.h",
+      "sha256": "0607fcca1927ba782a29a3814481d69db3569e6e53a68ebf2c01f5598a3af2b8"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\task.h",
+      "local": "include\\task.h",
+      "sha256": "830990f7b17b8e0ce3bdb0a7475d2cdc7d659eafff16b88a855c84c06a7a2a3e"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\include\\timers.h",
+      "local": "include\\timers.h",
+      "sha256": "7fa62f648014533ce5bd8da1775ddd814cbf208f9af7c748a40bb8b50a8e8912"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\portable\\GCC\\ARM_CM4F\\port.c",
+      "local": "portable\\port.c",
+      "sha256": "89f24a509ec85bf502724334c2607eeb7a432e1f26afbc9b7291254b8f7971dc"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\portable\\GCC\\ARM_CM4F\\portmacro.h",
+      "local": "include\\portmacro.h",
+      "sha256": "356ce2ec084883d8fc41d380910f828aee559f140e877629974752ea26a89792"
+    },
+    {
+      "upstream": "E:\\EmbeddedLearning\\tools\\platformio-core\\packages\\framework-stm32cubef4\\Middlewares\\Third_Party\\FreeRTOS\\Source\\portable\\MemMang\\heap_4.c",
+      "local": "portable\\heap_4.c",
+      "sha256": "c697b88e48e9906a19cabef187e5797a5a45009144f9e473262752c86a5d2c50"
+    }
+  ]
+}

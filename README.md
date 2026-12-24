@@ -1,4 +1,23 @@
-# 嵌入式软件开发（Linux C++17 & STM32/FreeRTOS）面经八股与实战笔记
+# 嵌入式软件开发（RK3568 Linux C++17 & STM32/FreeRTOS）端边双项目 + 完整八股笔记
+
+> 本仓库包含两部分核心内容：
+> 1. **端边协同实战双项目源码与真机实测证据**（[projects/](projects/README.md)：RK3568 ARM64 Linux C++17 + STM32F411RE FreeRTOS C11）
+> 2. **系统化嵌入式面经八股知识库**（6 大扫盲支柱 + 双版本项目拆解 + 每日速背 + 6 本精背手册，支持直接导入 Obsidian 使用）
+
+---
+
+## 🚀 端边协同双项目一览（[projects/README.md](projects/README.md)）
+
+- **上位机 [projects/rk3568-edge-recorder/](projects/rk3568-edge-recorder/)**：C++17 / ARM64 Linux / V4L2 Multi-Planar MMAP / libjpeg-turbo / SQLite3 WAL 批量事务（**276×** 吞吐提升）/ 有序 Flush 栅栏 / 18 槽预分配帧池（7.91 MiB 零 malloc）/ 两阶段原子发布（3 崩溃点双重启幂等 3/3 PASS）/ signalfd + systemd 托管 / 单文件离线 HTML 回放器
+- **下位机 [projects/stm32-imu-node-v2/](projects/stm32-imu-node-v2/)**：C11 / STM32F411RE / FreeRTOS / MPU6050 200Hz DRDY + 互补滤波 + 迟滞状态机 / 30B CRC16 二进制帧 / TX DMA + RX DMA Circular (HT/TC+IDLE) + 无锁 SPSC RingBuffer / I²C 9-SCL+STOP 总线自愈 / 原子心跳位图 IWDG
+- **真机 89 分钟百万帧拷机战绩**：连续实采 **1,068,504 IMU 帧**（17 次 seq 回绕、gaps=0、drop=0）+ **159,853 OV8858 帧**（29.87 fps）；连续 74 分钟 VmRSS 死锁 **14,144 kB（Δ=0 kB）**、FD=9、NRestarts=0、EXITCODE=0！
+- **真机证据与交互回放**：[双项目完整图文说明与基准表](projects/README.md) · [9-SCL 逻辑分析仪波形](projects/docs/assets/02_i2c_9scl_recovery.png) · [89分钟拷机CSV](projects/docs/evidence/soak_metrics.csv) · [离线多模态回放器 HTML](projects/docs/evidence/event_0001_replay.html)
+
+![I2C 9-SCL Recovery Waveform](projects/docs/assets/02_i2c_9scl_recovery.png)
+
+---
+
+## 📚 嵌入式面经八股知识库导航
 
 > 面向嵌入式 Linux 应用开发（ARM64 / C++17 / V4L2 / SQLite WAL / systemd）与 MCU/RTOS（STM32F4 / FreeRTOS / DMA / I2C / IWDG）实习与校招的系统化知识库。
 > 所有文档均含 **1 分钟名词扫盲 + 原生 Mermaid 原理图解 + 真机排障案例 + 30 秒速背话术**（支持直接导入 Obsidian 使用！）。

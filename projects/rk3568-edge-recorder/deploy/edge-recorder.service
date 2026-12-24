@@ -1,0 +1,23 @@
+[Unit]
+Description=RK3568 + STM32 Multimodal Edge Blackbox Recorder
+After=local-fs.target systemd-udevd.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=cat
+Group=cat
+SupplementaryGroups=dialout video
+WorkingDirectory=/home/cat/rk3568-edge-recorder
+ExecStart=/home/cat/rk3568-edge-recorder/build/edge_recorder --run-fusion --serial /dev/ttyACM0 --db /home/cat/rk3568-edge-recorder/data/edge_prod.db --export-dir /home/cat/rk3568-edge-recorder/data/events --max-events 0
+Restart=on-failure
+RestartSec=2s
+KillSignal=SIGTERM
+TimeoutStopSec=15s
+LimitNOFILE=4096
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
