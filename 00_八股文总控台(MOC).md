@@ -29,7 +29,9 @@ updated: 2026-12-24
   - 全链路 Mermaid 时序图 + 迟滞状态机图 + RX DMA 环形图 + **咱们亲历的 6 个真机排障杀手锏故事**！
 - **🎯 A 版（面试前狂背顺嘴！）**：[[简历深挖_A版_面试30秒直接背诵版]]
   - 1 分钟自我介绍 + 简历 8 条 Bullet 30 秒口述 + HR 面 3 问 + **北京/深圳/杭州/上海八大厂专属出牌矩阵**！
-- **🚀 Linux 专精简历新项目深挖**：[[项目深挖_Linux多Reactor遥测网关]]
+- **🚀 Linux / Qt5 工业监控平台深挖（EdgeGuard）**：[[项目深挖_EdgeGuard多Reactor与Qt5监控平台]]
+  - Linux C++17 多 Reactor 服务端（会话注册/踢旧 + PubSub 差异化背压 + SQLite 告警库 + 双向远程控制）+ Qt5 多线程 62fps 双缓冲波形控制台 + 51.5 万 QPS & UI P99 3.05ms 实测！
+- **🔧 Linux 底层多 Reactor 引擎拆解**：[[项目深挖_Linux多Reactor遥测网关]]
   - 主从多 Reactor 大白话原理 + 原版 `Turtle` 7 大生产 Bug 审计与修复 + 4 个实战排错故事（含 TSan 日志析构竞态、TCP 糊涂窗口）+ Linux 6.18 实测 44.5 万 QPS 压测报告与 `gprof` 热点剖析！
 - **🔧 STM32 专精简历新项目深挖**：[[项目深挖_STM32双区OTA与故障诊断]]
   - F411RE 512KB 非均匀扇区布局 + NOR Flash `1→0` 免擦除试运行/IWDG 自动回滚状态机 + `FlashDB` + `CmBacktrace` + `letter-shell` 工业三件套整合与 4 个实战排错故事！
